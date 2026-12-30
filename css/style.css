@@ -1,0 +1,24 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#d9cfbc}
+body{font:500 16px/1.4 Figtree,system-ui,sans-serif;color:#221d1a;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#fx{pointer-events:none}
+.ui{position:fixed;z-index:3;transition:color .35s,opacity .3s;color:#221d1a}
+
+header{left:max(24px,4vw);top:max(20px,4vh);max-width:min(70vw,560px);pointer-events:none}
+h1{font:700 clamp(28px,4.2vw,46px)/1.05 Philosopher,Georgia,serif;margin:0 0 8px}
+p{margin:0}
+#tools{right:max(16px,4vw);top:max(18px,4vh);display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+nav{left:0;right:0;bottom:max(20px,4vh);display:flex;justify-content:center;gap:6px;padding:0 12px}
+button{font:600 15px/1 Figtree,system-ui,sans-serif;transition:color .35s;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid transparent;background:rgb(128 118 110/.16);cursor:pointer;touch-action:manipulation}
+button:hover{background:rgb(128 118 110/.32)}
+button.night,header.night{color:#f3ece2}
+nav button[aria-current=true]{border-color:currentColor;background:none}
+#sw{position:fixed;z-index:2;border-radius:999px;cursor:grab;touch-action:none;outline-offset:14px;-webkit-tap-highlight-color:transparent}
+#sw:active{cursor:grabbing}
+button:focus-visible,#sw:focus-visible{outline:3px solid #e8892b}
+#sw:not(:focus-visible){outline:none}
+.clean .ui{opacity:0;pointer-events:none}
+.clean .ui *{pointer-events:none}
+#wait{position:fixed;inset:0;display:grid;place-items:center;z-index:5;background:#d9cfbc;transition:opacity .5s;pointer-events:none}
+@media(max-width:620px){nav{gap:4px}nav button{padding:0 11px;font-size:14px}#tools{top:auto;bottom:calc(max(20px,4vh) + 58px);left:0;right:0;justify-content:center}header{max-width:88vw}}
